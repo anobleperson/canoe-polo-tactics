@@ -2,6 +2,8 @@ import { Animation, Player } from './animation.js';
 import { cloneState } from './state.js';
 import { h, button, iconButton, setIcon } from './ui.js';
 
+const AUTOPLAY_DELAY = 2000; // ms on the first frame before an animation starts
+
 // Simple view of a shared setup or animation: the pitch and one slim bar, with
 // the board locked. The board underneath is put back on close.
 //
@@ -20,6 +22,7 @@ export class Viewer {
     this.anim = null; // set when there is something to play
     this.pos = 0; // frame position; fractional while between frames
     this.saved = null; // the board to restore on close
+    this.autoplay = null; // pending timer for the automatic start
     this.player = new Player((pos) => {
       this.pos = pos;
       this.show();
@@ -46,7 +49,10 @@ export class Viewer {
       this.transport,
       h('div', { class: 'view-actions' }, [
         this.saveBtn,
-        button('Edit', () => this.app.edit(this.shared, this.saved)),
+        button('Edit', () => {
+          this.cancelAutoplay();
+          this.app.edit(this.shared, this.saved);
+        }),
         button('Close', () => this.close()),
       ]),
     );
@@ -57,6 +63,7 @@ export class Viewer {
   }
 
   open(shared) {
+    this.cancelAutoplay();
     this.player.stop();
     if (!this.active) this.saved = cloneState(this.app.state());
     this.shared = shared;
@@ -74,9 +81,16 @@ export class Viewer {
     this.app.onToggle(true);
     this.show();
     this.update();
+    if (this.anim) this.autoplay = setTimeout(() => this.togglePlay(), AUTOPLAY_DELAY);
+  }
+
+  cancelAutoplay() {
+    clearTimeout(this.autoplay);
+    this.autoplay = null;
   }
 
   close() {
+    this.cancelAutoplay();
     this.player.stop();
     this.active = false;
     this.bar.hidden = true;
@@ -95,6 +109,7 @@ export class Viewer {
   }
 
   togglePlay() {
+    this.cancelAutoplay();
     if (!this.anim) return;
     if (this.playing) {
       this.player.stop();
@@ -109,6 +124,7 @@ export class Viewer {
   }
 
   seek(pos) {
+    this.cancelAutoplay();
     this.player.stop();
     this.pos = pos;
     this.show();

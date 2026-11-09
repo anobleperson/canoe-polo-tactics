@@ -54,7 +54,7 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 - **Share** on a saved setup or animation creates a URL containing it (packed and compressed after `#share=`, so no server is needed and it works offline). Positions are kept to 10 cm and angles to 1°.
 - Touch devices use the share sheet; elsewhere the link is copied to the clipboard.
 - Opening a share link goes straight to a **viewer**, with no dialog and no main toolbar: the pitch and one slim bar with the name, **Save**, **Edit** and **Close**. Name clashes are saved as "Name (2)".
-- For an animation the bar also has **Play / Pause / Replay** and a draggable progress bar. It waits for the viewer to press Play. Speed is as set by the sender.
+- For an animation the bar also has **Play / Pause / Replay** and a draggable progress bar. It starts by itself after 2 seconds on the first frame, unless the viewer presses Play, drags the bar, or leaves first. Speed is as set by the sender.
 - Pieces can't be moved while viewing. **Close** restores the board underneath. **Edit** opens the item in the full app, asking first only if that would lose unsaved work.
 - Links can also be pasted into **Save / Load → Paste a shared link**, which is how a link gets into an iOS home-screen app (iOS opens links in Safari).
 - Lines are not included, since they are never saved.
@@ -109,5 +109,5 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 | Frame editing | Full editing (jump, insert, update, delete). One global frame duration |
 | Reset | Boats lined up at each end facing in, ball centre; confirm before reset |
 | Offline | Service worker caches all app files; installable to home screen |
-| Sharing | URL with the data in the #fragment; opens in a simple viewer that waits for Play |
+| Sharing | URL with the data in the #fragment; opens in a simple viewer that autoplays after 2 s |
 | Main device | Tablet to TV, touch-first; mouse/keyboard also supported |
