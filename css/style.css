@@ -251,6 +251,35 @@ body {
 .btn.chip { min-width: var(--btn-h); padding: 0 8px; border-radius: 18px; flex: none; }
 .btn.chip:disabled { opacity: 1; }
 
+/* Viewer for shared links */
+body.viewing #toolbar, body.viewing #animbar, body.viewing #lines { display: none; }
+body.viewing .piece, body.viewing [data-mode="draw"] .piece { cursor: default; }
+body.viewing [data-mode="draw"] { cursor: default; }
+#viewbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 6px 10px;
+  background: var(--toolbar);
+  touch-action: manipulation;
+  flex: none;
+}
+#viewbar[hidden], .view-transport[hidden] { display: none; }
+.view-name {
+  flex: 0 1 auto;
+  max-width: 40%;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.view-transport { flex: 1 1 200px; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.view-transport .icon-btn { width: 56px; min-height: 44px; }
+.view-progress { flex: 1; min-width: 0; height: 36px; margin: 0; accent-color: var(--btn-active); }
+.view-actions { display: flex; gap: 6px; margin-left: auto; }
+
 /* Update notice */
 .update-toast {
   position: fixed;

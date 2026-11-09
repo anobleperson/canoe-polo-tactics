@@ -7,9 +7,10 @@ import { LineLayer } from './lines.js';
 import { openLibrary } from './library.js';
 import { Animation } from './animation.js';
 import { AnimateMode } from './animate-mode.js';
+import { Viewer } from './viewer.js';
 import { readShare } from './share.js';
 import * as storage from './storage.js';
-import { h, button, segmented, confirmDialog, choiceDialog } from './ui.js';
+import { h, button, segmented, confirmDialog } from './ui.js';
 
 const svg = document.getElementById('board');
 const tools = document.getElementById('tools');
@@ -115,22 +116,24 @@ async function openShared(text) {
     await confirmDialog("That doesn't look like a Canoe Polo Tactics share link.", { ok: 'OK', cancel: 'Close' });
     return false;
   }
-  const what = shared.kind === 'setups' ? 'setup' : 'animation';
-  const busy = animate.active ? animate.isDirty() : boardChanged();
-  const choice = await choiceDialog(
-    `Shared ${what}: "${shared.name}".${busy ? ' Opening it replaces what is on the board now.' : ''}`,
-    [
-      { label: 'Cancel', value: null },
-      { label: 'Open', value: 'open' },
-      { label: 'Open & save', value: 'save', primary: true },
-    ],
-  );
-  if (!choice) return true;
-  if (choice === 'save') await storage.putUnique(shared.kind, shared.name, shared.data);
+  viewer.open(shared);
+  return true;
+}
+
+// Move a shared item from the viewer into the full app. saved is the board
+// the viewer is covering, which this replaces.
+async function editShared(shared, saved) {
+  const busy = animate.active
+    ? animate.isDirty()
+    : !sameState(saved, startingState(saved.court)) || lines.count > 0;
+  if (busy) {
+    const ok = await confirmDialog('Open this for editing? Unsaved work on the board will be lost.', { ok: 'Open' });
+    if (!ok) return;
+  }
+  viewer.close();
   if (animate.active && shared.kind === 'setups') animate.leave();
   if (shared.kind === 'setups') loadState(shared.data);
   else loadAnimation(shared.data);
-  return true;
 }
 
 function openSaved() {
@@ -180,6 +183,27 @@ const animate = new AnimateMode(document.getElementById('animbar'), {
   },
 });
 
+const viewer = new Viewer(document.getElementById('viewbar'), {
+  state: () => state,
+  setState(s) {
+    state = s;
+    render();
+  },
+  save: (shared) => storage.ready.then(() => storage.putUnique(shared.kind, shared.name, shared.data)),
+  edit: editShared,
+  onToggle(active) {
+    document.body.classList.toggle('viewing', active);
+    if (active) {
+      animate.player.stop();
+      animate.update();
+      pieces.selectedId = null;
+    } else {
+      // The link stays in the address bar while viewing, so a reload keeps it.
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  },
+});
+
 attachInput(svg, world, {
   state: () => state,
   viewAngle: rotation,
@@ -195,7 +219,7 @@ attachInput(svg, world, {
     animate.update();
   },
   mode: () => mode,
-  locked: () => animate.playing,
+  locked: () => animate.playing || viewer.active,
   lines,
 });
 
@@ -222,6 +246,13 @@ document.addEventListener('dblclick', (e) => e.preventDefault());
 
 // Keyboard shortcuts: D toggles draw mode, C clears lines.
 window.addEventListener('keydown', (e) => {
+  if (viewer.active && !e.target.closest('dialog')) {
+    if (e.key === ' ') {
+      e.preventDefault();
+      if (!e.repeat) viewer.togglePlay();
+    }
+    return;
+  }
   if (e.target.closest('input, textarea, dialog') || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'd' || e.key === 'D') setMode(mode === 'draw' ? 'move' : 'draw');
   else if (e.key === 'c' || e.key === 'C') lines.clear();
@@ -252,11 +283,10 @@ if ('serviceWorker' in navigator && (location.hostname !== 'localhost' || locati
 setMode('move');
 
 // Opened from a share link (on load, or when a link is opened while the app
-// is already showing): offer to open it, then tidy the address bar.
+// is already showing): show it in the viewer.
 function checkShareLink() {
   if (!location.hash.startsWith('#share=')) return;
   const link = location.href;
-  history.replaceState(null, '', location.pathname + location.search);
   storage.ready.then(() => openShared(link));
 }
 window.addEventListener('hashchange', checkShareLink);

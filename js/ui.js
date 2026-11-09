@@ -56,38 +56,12 @@ export function confirmDialog(message, { ok = 'OK', cancel = 'Cancel', danger = 
   });
 }
 
-// Modal dialog offering several choices. choices: [{ label, value, primary? }].
-// Resolves to the chosen value, or null if dismissed.
-export function choiceDialog(message, choices) {
-  return new Promise((resolve) => {
-    let result = null;
-    const dlg = h('dialog', { class: 'modal' }, [
-      h('p', { text: message }),
-      h(
-        'div',
-        { class: 'modal-actions' },
-        choices.map((c) =>
-          button(c.label, () => {
-            result = c.value;
-            dlg.close();
-          }, { class: c.primary ? 'btn primary' : 'btn' }),
-        ),
-      ),
-    ]);
-    dlg.addEventListener('close', () => {
-      resolve(result);
-      dlg.remove();
-    });
-    document.body.append(dlg);
-    dlg.showModal();
-  });
-}
-
 const ICONS = {
   play: '<path d="M7 4.5v15l12.5-7.5z"/>',
   pause: '<rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/>',
   next: '<path d="M5 4.5v15l11-7.5z"/><rect x="16.5" y="4.5" width="3" height="15" rx="1"/>',
   prev: '<path d="M19 4.5v15L8 12z"/><rect x="4.5" y="4.5" width="3" height="15" rx="1"/>',
+  replay: '<path d="M12 5V1.5L6.5 6 12 10.5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/>',
 };
 
 // Button showing an inline SVG icon (avoids emoji rendering of media symbols).
