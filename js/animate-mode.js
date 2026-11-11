@@ -1,4 +1,4 @@
-import { Animation, Player, DURATIONS } from './animation.js';
+import { Animation, Player, DURATIONS, HOLDS } from './animation.js';
 import { cloneState, sameState } from './state.js';
 import { h, button, iconButton, setIcon, confirmDialog } from './ui.js';
 
@@ -44,12 +44,21 @@ export class AnimateMode {
       this.anim.duration = Number(this.speed.value);
       this.update();
     });
+    this.holdSelect = h(
+      'select',
+      { class: 'speed', 'aria-label': 'Pause at each frame' },
+      HOLDS.map((s) => h('option', { value: s, text: s ? `${s}s pause` : 'No pause' })),
+    );
+    this.holdSelect.addEventListener('change', () => {
+      this.anim.hold = Number(this.holdSelect.value);
+      this.update();
+    });
 
     this.bar.append(
       button('Done', () => this.exit()),
       h('div', { class: 'anim-transport' }, [this.prevBtn, this.playBtn, this.nextBtn, this.status]),
       this.strip,
-      h('div', { class: 'anim-edit' }, [this.addBtn, this.updateBtn, this.deleteBtn, this.speed, this.clearBtn]),
+      h('div', { class: 'anim-edit' }, [this.addBtn, this.updateBtn, this.deleteBtn, this.speed, this.holdSelect, this.clearBtn]),
     );
   }
 
@@ -65,6 +74,7 @@ export class AnimateMode {
     this.pos = 0;
     this.active = true;
     this.speed.value = this.anim.duration;
+    this.holdSelect.value = this.anim.hold;
     this.app.setState(this.anim.stateAt(0));
     this.bar.hidden = false;
     this.app.onToggle(true);
@@ -191,6 +201,7 @@ export class AnimateMode {
     this.deleteBtn.disabled = playing || !this.atFrame() || n < 2;
     this.clearBtn.disabled = playing;
     this.speed.disabled = playing;
+    this.holdSelect.disabled = playing;
 
     let text;
     if (this.atFrame()) text = `Frame ${this.pos + 1} of ${n}`;

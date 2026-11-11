@@ -69,7 +69,7 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 - Enter **animate mode** from the current board state.
 - **Add frame**: capture the current positions as a keyframe.
 - Move pieces, add another frame, and repeat.
-- **Playback**: smoothly animate (interpolate) pieces between frames in order.
+- **Playback**: animate pieces between frames in order, at a steady speed, so they flow through each frame without slowing down.
 - After playback, the user can **continue adding frames** from the last frame.
 - **Save** an animation and **load** it later for playback.
 
@@ -86,6 +86,7 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 - Add frame (inserted after the current frame), update frame, delete frame, play/pause, step forward/back, clear animation.
 - A strip of numbered frame chips: tap one to jump to that frame and edit it.
 - **Frame timing**: one configurable duration that applies to every frame transition (no per-frame durations).
+- **Optional pause**: a per-animation pause at each frame (none by default, or 0.5, 1 or 2 s). It isn't used at the start or after the last frame. It's saved with the animation and included in share links.
 
 ## Non-Functional Requirements
 

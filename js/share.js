@@ -5,7 +5,7 @@ import { startingState, normaliseState } from './state.js';
 // and offline.
 //
 // Packed form (before compression):
-//   { v: 1, k: 's' | 'a', n: name, c: 'f' | 'h', d?: duration, f: [frame, ...] }
+//   { v: 1, k: 's' | 'a', n: name, c: 'f' | 'h', d?: duration, p?: pause, f: [frame, ...] }
 // Each frame is a flat list of whole numbers in a fixed piece order:
 //   x, y (decimetres) and angle (degrees) for each boat, then ball x, y.
 
@@ -67,6 +67,7 @@ export async function shareUrl(kind, name, data) {
           n: name,
           c: data.frames[0].court === 'half' ? 'h' : 'f',
           d: data.duration,
+          ...(data.hold ? { p: data.hold } : {}),
           f: data.frames.map(packFrame),
         };
   const base = location.href.split('#')[0].split('?')[0];
@@ -89,7 +90,7 @@ export async function readShare(text) {
   const frames = p.f.map((f) => unpackFrame(f, court));
   const name = String(p.n || 'Shared').slice(0, 60);
   if (p.k === 's') return { kind: 'setups', name, data: frames[0] };
-  return { kind: 'animations', name, data: { duration: p.d, frames } };
+  return { kind: 'animations', name, data: { duration: p.d, hold: p.p || 0, frames } };
 }
 
 // Offer the link through the share sheet on touch devices, else copy it.

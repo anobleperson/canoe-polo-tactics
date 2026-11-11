@@ -24,7 +24,7 @@ It is a static site (HTML, CSS and JavaScript with no build step), so it can be 
 2. Move the pieces and press **+ Add frame**. Repeat.
 3. **Play** (or Space) animates through the frames. Afterwards you can keep adding frames.
 4. Tap a numbered frame chip to jump to it. **Update frame** saves changes to that frame, **Delete frame** removes it, and **+ Add frame** inserts after it.
-5. Set the time per frame with the speed menu.
+5. Set the time per frame with the speed menu. Pieces move at a steady speed straight through each frame. To hold at each frame, pick a pause (0.5–2 s) in the menu next to it.
 6. Save the animation from **Save / Load** while in animate mode. Press **Done** to return to the board.
 
 Saves are kept on this device, in this browser. Use **Export all** to keep a backup.
