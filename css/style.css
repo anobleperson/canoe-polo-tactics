@@ -130,11 +130,13 @@ body {
 .goal-bar { stroke: #ffffff; stroke-width: 0.2; stroke-linecap: round; }
 
 /* Pieces */
-.team-a { --team: #e63946; --team-dark: #8f1d26; }
+.team-a { --team: #d62f3e; --team-dark: #8f1d26; }
 .team-b { --team: #f4f4f4; --team-dark: #6b7a86; }
 .hit { fill: transparent; }
 .piece { cursor: grab; }
-.hull-shape { fill: var(--team); stroke: var(--team-dark); stroke-width: 0.05; }
+/* Red is close to the water in brightness, so hulls get a black outline
+   (4.2:1 against the pitch; WCAG 1.4.11 asks for 3:1). */
+.hull-shape { fill: var(--team); stroke: #000000; stroke-width: 0.08; }
 .cockpit { fill: #10232e; stroke: var(--team-dark); stroke-width: 0.04; stroke-linejoin: round; }
 .bumper { fill: #3a3f44; }
 .bow-arrow { fill: #000000; stroke: #000000; stroke-width: 0.03; stroke-linejoin: round; }

@@ -88,11 +88,12 @@ js/animation.js   frames, playback, interpolation
 
 - [x] **23. Share link viewer**: links open in a locked viewer with Play/Replay, a progress bar, Save, Edit and Close, replacing the Cancel/Open/Open & save dialog.
 - [x] **24. Steady playback and optional pause**: no easing between frames (it looked like a stop at each frame). Optional pause at each frame per animation (none / 0.5 / 1 / 2 s), saved and shared.
+- [x] **25. Accessible viewer**: shared animations wait for Play, the board has a text alternative while viewing, and red boats meet WCAG 2.2 AA contrast.
 
 ## Phase 8 — Starting positions
 
-- [x] **26. Starting positions**: a Positions row with a menu for each team (Defence 1-3-1, 2 & 2, Chasing 3 and Attack 1-2-2) and Undo. Data in `js/positions.js`, controls in `js/position-bar.js`. (Step 25 is in the accessible viewer pull request.)
+- [x] **26. Starting positions**: a Positions row with a menu for each team (Defence 1-3-1, 2 & 2, Chasing 3 and Attack 1-2-2) and Undo. Data in `js/positions.js`, controls in `js/position-bar.js`.
 
 ## Phase 9 — Phone layout
 
-- [x] **27. Buttons that fit on a phone**: Save / Load and the animation bar wrap instead of cutting off buttons and names, and the hint text in boxes meets WCAG 2.2 AA contrast. (Steps 25 and 26 are in other pull requests.)
+- [x] **27. Buttons that fit on a phone**: Save / Load and the animation bar wrap instead of cutting off buttons and names, and the hint text in boxes meets WCAG 2.2 AA contrast.

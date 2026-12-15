@@ -194,6 +194,12 @@ const viewer = new Viewer(document.getElementById('viewbar'), {
   },
   save: (shared) => storage.ready.then(() => storage.putUnique(shared.kind, shared.name, shared.data)),
   edit: editShared,
+  // While viewing, the board can't be moved, so it is presented as one image.
+  describe(text) {
+    if (text) svg.setAttribute('role', 'img');
+    else svg.removeAttribute('role');
+    svg.setAttribute('aria-label', text || 'Tactics board');
+  },
   onToggle(active) {
     document.body.classList.toggle('viewing', active);
     if (active) {
