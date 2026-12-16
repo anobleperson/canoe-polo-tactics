@@ -69,13 +69,15 @@ export class PositionBar {
   undo() {
     const last = this.lastChoice();
     if (!last || this.app.locked()) return;
+    const hadFocus = document.activeElement === this.undoBtn;
     this.history.pop();
     setTeamSpots(this.app.state(), last.before);
     this.status.textContent = `${last.name} moved back`;
     this.app.changed();
     this.update();
-    // Don't leave keyboard focus on a button that has just been disabled.
-    if (this.undoBtn.disabled) this.menus[0].select.focus();
+    // Don't leave keyboard focus on a button that has just been disabled. Not
+    // moved to a menu: on an iPhone, focusing one opens it.
+    if (hadFocus && this.undoBtn.disabled) this.toggleBtn.focus();
   }
 
   // Match the menus and Undo to the board.

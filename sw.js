@@ -5,7 +5,7 @@
 // Run that script after changing any app file, so devices pick up the update.
 
 // BEGIN GENERATED
-const VERSION = '50cc2dbea0ae';
+const VERSION = '7455bc7b70c2';
 const FILES = [
   './',
   'css/style.css',
