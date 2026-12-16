@@ -144,10 +144,9 @@ body {
 .paddle-blade { fill: #1d1d1d; }
 .helmet { fill: var(--team); stroke: #10232e; stroke-width: 0.06; }
 .number {
-  font-size: 0.36px;
+  font-size: 46px; /* 0.46 m: drawn at 100 times size, see pieces.js */
   font-weight: 700;
   text-anchor: middle;
-  dominant-baseline: central;
   fill: #10232e;
   pointer-events: none;
 }
