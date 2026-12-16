@@ -189,6 +189,7 @@ body {
 .save-row { display: flex; gap: 8px; margin-bottom: 10px; }
 .save-row input, .link-row input {
   flex: 1;
+  min-width: 0; /* shrink before the buttons do */
   min-height: 44px;
   padding: 0 12px;
   border-radius: var(--radius);
@@ -200,11 +201,19 @@ body {
   -webkit-user-select: text;
   user-select: text;
 }
+.save-row input::placeholder, .link-row input::placeholder { color: var(--muted); opacity: 1; }
+.save-row .btn, .link-row .btn, .saved-list .btn { flex: none; white-space: nowrap; }
 .saved-list { list-style: none; margin: 0; padding: 0; }
 .saved-list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--btn); }
 .saved-name { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .saved-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .saved-name small { color: var(--muted); }
+/* Phones: the name gets its own line above its buttons. */
+@media (max-width: 520px) {
+  .saved-list li { flex-wrap: wrap; }
+  .saved-name { flex-basis: 100%; }
+  .saved-name strong { white-space: normal; overflow-wrap: anywhere; }
+}
 .btn.danger-outline { background: transparent; color: #ff8a8d; border: 1px solid #a8383c; }
 .empty { color: var(--muted); font-size: 15px; margin: 4px 0; }
 .library-status { min-height: 1.2em; font-size: 15px; color: var(--muted); margin: 10px 0; }
@@ -224,6 +233,8 @@ body {
 }
 #animbar[hidden] { display: none; }
 .anim-transport, .anim-edit { display: flex; align-items: center; gap: 6px; }
+.anim-edit { flex-wrap: wrap; }
+.anim-edit .btn { white-space: nowrap; }
 .anim-status { font-size: 13px; color: var(--muted); min-width: 9em; padding-left: 4px; }
 .icon-btn { padding: 0; width: 42px; display: inline-flex; align-items: center; justify-content: center; }
 .icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
