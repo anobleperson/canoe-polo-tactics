@@ -303,6 +303,7 @@ body {
 .btn.chip:disabled { opacity: 1; }
 
 /* Viewer for shared links */
+body.viewing #board { touch-action: pan-x pan-y pinch-zoom; }
 body.viewing #toolbar, body.viewing #animbar, body.viewing #lines { display: none; }
 body.viewing .piece, body.viewing [data-mode="draw"] .piece { cursor: default; }
 body.viewing [data-mode="draw"] { cursor: default; }
