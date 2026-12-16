@@ -88,3 +88,7 @@ js/animation.js   frames, playback, interpolation
 
 - [x] **23. Share link viewer**: links open in a locked viewer with Play/Replay, a progress bar, Save, Edit and Close, replacing the Cancel/Open/Open & save dialog.
 - [x] **24. Steady playback and optional pause**: no easing between frames (it looked like a stop at each frame). Optional pause at each frame per animation (none / 0.5 / 1 / 2 s), saved and shared.
+
+## Phase 8 — Starting positions
+
+- [x] **26. Starting positions**: a Positions row with a menu for each team (Defence 1-3-1, 2 & 2, Chasing 3 and Attack 1-2-2) and Undo. Data in `js/positions.js`, controls in `js/position-bar.js`. (Step 25 is in the accessible viewer pull request.)

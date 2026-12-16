@@ -7,6 +7,7 @@ import { LineLayer } from './lines.js';
 import { openLibrary } from './library.js';
 import { Animation } from './animation.js';
 import { AnimateMode } from './animate-mode.js';
+import { PositionBar } from './position-bar.js';
 import { Viewer } from './viewer.js';
 import { readShare } from './share.js';
 import * as storage from './storage.js';
@@ -32,6 +33,7 @@ function render() {
   const angle = rotation();
   applyView(svg, world, state.court, angle);
   pieces.render(state, angle);
+  positionBar.update();
 }
 
 new ResizeObserver(render).observe(svg);
@@ -181,6 +183,7 @@ const animate = new AnimateMode(document.getElementById('animbar'), {
     courtToggle.set(state.court);
     render();
   },
+  onUpdate: () => positionBar.update(),
 });
 
 const viewer = new Viewer(document.getElementById('viewbar'), {
@@ -201,6 +204,16 @@ const viewer = new Viewer(document.getElementById('viewbar'), {
       // The link stays in the address bar while viewing, so a reload keeps it.
       history.replaceState(null, '', location.pathname + location.search);
     }
+  },
+});
+
+const positionBar = new PositionBar(document.getElementById('posbar'), {
+  state: () => state,
+  locked: () => animate.playing,
+  changed() {
+    pieces.selectedId = null;
+    render();
+    animate.update();
   },
 });
 
@@ -233,6 +246,7 @@ tools.append(
   modeToggle.el,
   button('Clear lines', () => lines.clear()),
   courtToggle.el,
+  positionBar.toggleBtn,
   resetBtn,
   animateBtn,
   button('Save / Load', openSaved),
@@ -253,7 +267,7 @@ window.addEventListener('keydown', (e) => {
     }
     return;
   }
-  if (e.target.closest('input, textarea, dialog') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest('input, textarea, select, dialog') || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'd' || e.key === 'D') setMode(mode === 'draw' ? 'move' : 'draw');
   else if (e.key === 'c' || e.key === 'C') lines.clear();
   else if (e.key === ' ' && animate.active) {
