@@ -92,3 +92,7 @@ js/animation.js   frames, playback, interpolation
 ## Phase 8 — Starting positions
 
 - [x] **26. Starting positions**: a Positions row with a menu for each team (Defence 1-3-1, 2 & 2, Chasing 3 and Attack 1-2-2) and Undo. Data in `js/positions.js`, controls in `js/position-bar.js`. (Step 25 is in the accessible viewer pull request.)
+
+## Phase 9 — Phone layout
+
+- [x] **27. Buttons that fit on a phone**: Save / Load and the animation bar wrap instead of cutting off buttons and names, and the hint text in boxes meets WCAG 2.2 AA contrast. (Steps 25 and 26 are in other pull requests.)
