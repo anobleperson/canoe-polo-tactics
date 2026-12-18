@@ -82,6 +82,44 @@ function paddle() {
   ]);
 }
 
+// Player numbers are drawn at 100 times size and scaled down, because browsers
+// place text under 1px imprecisely.
+const NUMBER_SIZE = 46;
+const numberCentres = new Map();
+
+// Where a number's visual centre sits from its text anchor (middle, baseline).
+// Up and down: halfway up the digit. Across: the point that leaves the most
+// even gap between the digit and the circle round it, so a lopsided digit such
+// as 1 looks centred. Measured once per number, in the device's own font.
+function numberCentre(text) {
+  if (numberCentres.has(text)) return numberCentres.get(text);
+  const size = 200;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.font = `700 ${size / 2}px ${getComputedStyle(document.body).fontFamily}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(text, size / 2, size * 0.75);
+  const { data } = ctx.getImageData(0, 0, size, size);
+  // The left and right edge of the ink in each row of pixels.
+  const rows = [];
+  for (let y = 0; y < size; y++) {
+    const ink = [...Array(size).keys()].filter((x) => data[(y * size + x) * 4 + 3] > 127);
+    if (ink.length) rows.push({ y: y + 0.5, left: ink[0], right: ink.at(-1) + 1 });
+  }
+  let centre = { x: 0, y: -NUMBER_SIZE * 0.355 };
+  if (rows.length) {
+    const midY = (rows[0].y + rows.at(-1).y) / 2;
+    const reach = (x) => Math.max(...rows.map((r) => Math.hypot(Math.max(x - r.left, r.right - x), r.y - midY)));
+    let midX = 0;
+    for (let x = 0; x < size; x += 0.5) if (reach(x) < reach(midX)) midX = x;
+    const scale = NUMBER_SIZE / (size / 2);
+    centre = { x: (midX - size / 2) * scale, y: (midY - size * 0.75) * scale };
+  }
+  numberCentres.set(text, centre);
+  return centre;
+}
+
 function boatElement(piece) {
   const hull = el('g', { class: 'hull' }, [
     el('ellipse', { cx: 0, cy: 0, rx: HL + 0.25, ry: 1.0, class: 'hit' }),
@@ -107,10 +145,11 @@ function boatElement(piece) {
       el('path', { d: 'M 0.2 -0.26 L 0.22 -0.08 L 0.06 -0.1', class: 'handle-icon' }),
     ]),
   ]);
+  const centre = numberCentre(String(piece.number));
   const node = el('g', { class: `piece boat team-${piece.team}`, 'data-id': piece.id }, [
     hull,
     el('circle', { cx: 0, cy: 0, r: 0.27, class: 'helmet' }),
-    el('text', { x: 0, y: 0.02, class: 'number' }),
+    el('text', { x: -centre.x, y: -centre.y, class: 'number' }),
   ]);
   node.querySelector('.number').textContent = piece.number;
   return node;
@@ -147,7 +186,7 @@ export class PieceLayer {
       }
       node.setAttribute('transform', `translate(${piece.x} ${piece.y})`);
       node.querySelector('.hull').setAttribute('transform', `rotate(${piece.angle})`);
-      node.querySelector('.number').setAttribute('transform', `rotate(${-viewAngle})`);
+      node.querySelector('.number').setAttribute('transform', `rotate(${-viewAngle}) scale(0.01)`);
       node.classList.toggle('selected', piece.id === this.selectedId);
       seen.add(piece.id);
     }

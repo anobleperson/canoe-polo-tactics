@@ -4,6 +4,10 @@ import { h, button, iconButton, setIcon } from './ui.js';
 
 const AUTOPLAY_DELAY = 2000; // ms on the first frame before an animation starts
 
+// With Reduce Motion (or the browser's equivalent) turned on, an animation
+// waits for Play instead of starting by itself.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 // Simple view of a shared setup or animation: the pitch and one slim bar, with
 // the board locked. The board underneath is put back on close.
 //
@@ -13,6 +17,7 @@ const AUTOPLAY_DELAY = 2000; // ms on the first frame before an animation starts
 //   save(shared)         keep a copy on this device (async)
 //   edit(shared, saved)  open in the full app; saved is the board to replace
 //   onToggle(active)     the viewer was opened or closed
+//   describe(text)       set the board's text alternative (null when closed)
 export class Viewer {
   constructor(bar, app) {
     this.bar = bar;
@@ -62,6 +67,8 @@ export class Viewer {
     return this.player.playing;
   }
 
+  // Opens on the first frame. An animation starts by itself after 2 seconds,
+  // unless Reduce Motion is on, when it waits for the viewer to press Play.
   open(shared) {
     this.cancelAutoplay();
     this.player.stop();
@@ -79,9 +86,12 @@ export class Viewer {
     if (this.anim) this.progress.max = this.anim.last;
     this.bar.hidden = false;
     this.app.onToggle(true);
+    this.app.describe(`${this.anim ? 'Animation' : 'Setup'} on a canoe polo pitch: ${shared.name}`);
     this.show();
     this.update();
-    if (this.anim) this.autoplay = setTimeout(() => this.togglePlay(), AUTOPLAY_DELAY);
+    if (this.anim && !reduceMotion.matches) {
+      this.autoplay = setTimeout(() => this.togglePlay(), AUTOPLAY_DELAY);
+    }
   }
 
   cancelAutoplay() {
@@ -96,6 +106,7 @@ export class Viewer {
     this.bar.hidden = true;
     this.app.setState(this.saved);
     this.saved = null;
+    this.app.describe(null);
     this.app.onToggle(false);
   }
 

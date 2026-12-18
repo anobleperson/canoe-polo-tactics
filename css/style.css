@@ -130,11 +130,13 @@ body {
 .goal-bar { stroke: #ffffff; stroke-width: 0.2; stroke-linecap: round; }
 
 /* Pieces */
-.team-a { --team: #e63946; --team-dark: #8f1d26; }
+.team-a { --team: #d62f3e; --team-dark: #8f1d26; }
 .team-b { --team: #f4f4f4; --team-dark: #6b7a86; }
 .hit { fill: transparent; }
 .piece { cursor: grab; }
-.hull-shape { fill: var(--team); stroke: var(--team-dark); stroke-width: 0.05; }
+/* Red is close to the water in brightness, so hulls get a black outline
+   (4.2:1 against the pitch; WCAG 1.4.11 asks for 3:1). */
+.hull-shape { fill: var(--team); stroke: #000000; stroke-width: 0.08; }
 .cockpit { fill: #10232e; stroke: var(--team-dark); stroke-width: 0.04; stroke-linejoin: round; }
 .bumper { fill: #3a3f44; }
 .bow-arrow { fill: #000000; stroke: #000000; stroke-width: 0.03; stroke-linejoin: round; }
@@ -142,10 +144,9 @@ body {
 .paddle-blade { fill: #1d1d1d; }
 .helmet { fill: var(--team); stroke: #10232e; stroke-width: 0.06; }
 .number {
-  font-size: 0.36px;
+  font-size: 46px; /* 0.46 m: drawn at 100 times size, see pieces.js */
   font-weight: 700;
   text-anchor: middle;
-  dominant-baseline: central;
   fill: #10232e;
   pointer-events: none;
 }
@@ -301,6 +302,7 @@ body {
 .btn.chip:disabled { opacity: 1; }
 
 /* Viewer for shared links */
+body.viewing #board { touch-action: pan-x pan-y pinch-zoom; }
 body.viewing #toolbar, body.viewing #animbar, body.viewing #lines { display: none; }
 body.viewing .piece, body.viewing [data-mode="draw"] .piece { cursor: default; }
 body.viewing [data-mode="draw"] { cursor: default; }
