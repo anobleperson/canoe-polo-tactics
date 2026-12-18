@@ -9,6 +9,7 @@ import { h, button, iconButton, setIcon, confirmDialog } from './ui.js';
 //   setState(s)      replace the board state and re-render
 //   deselect()       clear the boat selection
 //   onToggle(active) animate mode was entered or left
+//   onUpdate()       the bar was refreshed, e.g. playback started or stopped
 export class AnimateMode {
   constructor(bar, app) {
     this.bar = bar;
@@ -209,6 +210,7 @@ export class AnimateMode {
     if (modified) text += ' · moved, not added';
     this.status.textContent = text;
     this.updateStrip();
+    this.app.onUpdate();
   }
 
   // Numbered chips, one per frame; tap to jump to that frame.

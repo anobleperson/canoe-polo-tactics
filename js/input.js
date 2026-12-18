@@ -168,7 +168,7 @@ export function attachInput(svg, world, app) {
 
   // Keyboard: rotate / nudge the selected boat.
   window.addEventListener('keydown', (e) => {
-    if (e.target.closest('input, textarea, dialog')) return;
+    if (e.target.closest('input, textarea, select, dialog')) return;
     const id = app.selectedId();
     if (e.key === 'Escape') {
       app.select(null);

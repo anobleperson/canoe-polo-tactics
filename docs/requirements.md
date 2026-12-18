@@ -36,6 +36,16 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 - Ask for confirmation before resetting if the board has been changed, so a stray tap doesn't wipe a setup.
 - The app opens in this starting state.
 
+### Starting Positions
+- A **Positions** button opens a row under the toolbar with a menu for each team: Defence 1-3-1, Defence 2 & 2, Defence Chasing 3 and Attack 1-2-2. They are starting positions, not set plays: nothing moves on from them.
+- Choosing one moves only that team's five boats. The other team, the ball and any lines stay as they are.
+- Full court: each team defends its own goal (team A the left, team B the right) and attacks the other. Half court: both use the goal that shows.
+- A menu shows the position its team is in. It goes back to "Starting position" once a boat is moved, so the same one can be chosen again.
+- There is no confirmation. **Undo** names the team it will move back and steps back through the choices. It is off once that team's boats have been moved by hand, so it never loses that work.
+- Works in animate mode, where it counts as moving the pieces: the frame still has to be added or updated. Off during playback.
+- Distances are in metres from the goal line, so they match the pitch. Sources: 1-3-1 and Attack 1-2-2 from the *Canoe Polo Level 2* manual (Figs 4.2 and 4.4); 2 & 2 and Chasing 3 from the *Polo Handbook* (British Canoeing Awarding Body); some placings in 1-3-1 and 2 & 2 from coaching practice. Player numbers are our own order.
+- The keeper is within 1 m of the centre of the goal line, facing out (ICF 2025 rules, Article 10.10.1).
+
 ### Lines / Annotations
 - Draw **temporary freehand lines** to show the direction of travel for players or the ball. Keep it simple: no straight-line, arrow-style or colour options.
 - Each line automatically ends in an arrowhead to show direction.
@@ -109,6 +119,7 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 | Half court | One fixed attacking half |
 | Frame editing | Full editing (jump, insert, update, delete). One global frame duration |
 | Reset | Boats lined up at each end facing in, ball centre; confirm before reset |
+| Starting positions | One menu per team; moves that team only; Undo instead of a confirmation |
 | Offline | Service worker caches all app files; installable to home screen |
 | Sharing | URL with the data in the #fragment; opens in a simple viewer that autoplays after 2 s |
 | Main device | Tablet to TV, touch-first; mouse/keyboard also supported |

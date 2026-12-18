@@ -5,7 +5,7 @@
 // Run that script after changing any app file, so devices pick up the update.
 
 // BEGIN GENERATED
-const VERSION = 'de3dab856ff3';
+const VERSION = '7455bc7b70c2';
 const FILES = [
   './',
   'css/style.css',
@@ -22,6 +22,8 @@ const FILES = [
   'js/main.js',
   'js/pieces.js',
   'js/pitch.js',
+  'js/position-bar.js',
+  'js/positions.js',
   'js/share.js',
   'js/state.js',
   'js/storage.js',
