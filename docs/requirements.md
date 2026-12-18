@@ -64,7 +64,7 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 - **Share** on a saved setup or animation creates a URL containing it (packed and compressed after `#share=`, so no server is needed and it works offline). Positions are kept to 10 cm and angles to 1°.
 - Touch devices use the share sheet; elsewhere the link is copied to the clipboard.
 - Opening a share link goes straight to a **viewer**, with no dialog and no main toolbar: the pitch and one slim bar with the name, **Save**, **Edit** and **Close**. Name clashes are saved as "Name (2)".
-- For an animation the bar also has **Play / Pause / Replay** and a draggable progress bar. It waits on the first frame until the viewer presses Play, so nobody gets movement they didn't ask for. Speed is as set by the sender.
+- For an animation the bar also has **Play / Pause / Replay** and a draggable progress bar. It starts by itself after 2 seconds on the first frame, unless the viewer presses Play, drags the bar, or leaves first. If the device has Reduce Motion turned on (`prefers-reduced-motion: reduce`), it waits on the first frame until the viewer presses Play. Speed is as set by the sender.
 - The board is announced to screen readers as an image, with the name of the play.
 - Pinch to zoom works in the viewer, because boat numbers are very small on a phone. It stays off in the editor, where two fingers rotate a boat.
 - Pieces can't be moved while viewing. **Close** restores the board underneath. **Edit** opens the item in the full app, asking first only if that would lose unsaved work.
@@ -125,5 +125,5 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 | Reset | Boats lined up at each end facing in, ball centre; confirm before reset |
 | Starting positions | One menu per team; moves that team only; Undo instead of a confirmation |
 | Offline | Service worker caches all app files; installable to home screen |
-| Sharing | URL with the data in the #fragment; opens in a simple viewer that waits for Play |
+| Sharing | URL with the data in the #fragment; opens in a simple viewer that autoplays after 2 s (waits for Play with Reduce Motion on) |
 | Main device | Tablet to TV, touch-first; mouse/keyboard also supported |

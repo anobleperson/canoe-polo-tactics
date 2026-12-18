@@ -2,6 +2,12 @@ import { Animation, Player } from './animation.js';
 import { cloneState } from './state.js';
 import { h, button, iconButton, setIcon } from './ui.js';
 
+const AUTOPLAY_DELAY = 2000; // ms on the first frame before an animation starts
+
+// With Reduce Motion (or the browser's equivalent) turned on, an animation
+// waits for Play instead of starting by itself.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 // Simple view of a shared setup or animation: the pitch and one slim bar, with
 // the board locked. The board underneath is put back on close.
 //
@@ -21,6 +27,7 @@ export class Viewer {
     this.anim = null; // set when there is something to play
     this.pos = 0; // frame position; fractional while between frames
     this.saved = null; // the board to restore on close
+    this.autoplay = null; // pending timer for the automatic start
     this.player = new Player((pos) => {
       this.pos = pos;
       this.show();
@@ -47,7 +54,10 @@ export class Viewer {
       this.transport,
       h('div', { class: 'view-actions' }, [
         this.saveBtn,
-        button('Edit', () => this.app.edit(this.shared, this.saved)),
+        button('Edit', () => {
+          this.cancelAutoplay();
+          this.app.edit(this.shared, this.saved);
+        }),
         button('Close', () => this.close()),
       ]),
     );
@@ -57,8 +67,10 @@ export class Viewer {
     return this.player.playing;
   }
 
-  // Opens on the first frame. An animation waits for the viewer to press Play.
+  // Opens on the first frame. An animation starts by itself after 2 seconds,
+  // unless Reduce Motion is on, when it waits for the viewer to press Play.
   open(shared) {
+    this.cancelAutoplay();
     this.player.stop();
     if (!this.active) this.saved = cloneState(this.app.state());
     this.shared = shared;
@@ -77,9 +89,18 @@ export class Viewer {
     this.app.describe(`${this.anim ? 'Animation' : 'Setup'} on a canoe polo pitch: ${shared.name}`);
     this.show();
     this.update();
+    if (this.anim && !reduceMotion.matches) {
+      this.autoplay = setTimeout(() => this.togglePlay(), AUTOPLAY_DELAY);
+    }
+  }
+
+  cancelAutoplay() {
+    clearTimeout(this.autoplay);
+    this.autoplay = null;
   }
 
   close() {
+    this.cancelAutoplay();
     this.player.stop();
     this.active = false;
     this.bar.hidden = true;
@@ -99,6 +120,7 @@ export class Viewer {
   }
 
   togglePlay() {
+    this.cancelAutoplay();
     if (!this.anim) return;
     if (this.playing) {
       this.player.stop();
@@ -113,6 +135,7 @@ export class Viewer {
   }
 
   seek(pos) {
+    this.cancelAutoplay();
     this.player.stop();
     this.pos = pos;
     this.show();
