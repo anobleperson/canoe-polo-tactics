@@ -37,7 +37,7 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 - The app opens in this starting state.
 
 ### Starting Positions
-- A **Positions** button opens a row under the toolbar with a menu for each team: Defence 1-3-1, Defence 2 & 2, Defence Chasing 3 and Attack 1-2-2. They are starting positions, not set plays: nothing moves on from them.
+- A **Set up** button, last in the toolbar, opens a row under the toolbar with a menu for each team: Defence 1-3-1, Defence 2 & 2, Defence Chasing 3 and Attack 1-2-2. They are starting positions, not set plays: nothing moves on from them.
 - Choosing one moves only that team's five boats. The other team, the ball and any lines stay as they are.
 - Full court: each team defends its own goal (team A the left, team B the right) and attacks the other. Half court: both use the goal that shows.
 - A menu shows the position its team is in. It goes back to "Starting position" once a boat is moved, so the same one can be chosen again.
@@ -47,11 +47,16 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 - The keeper is within 1 m of the centre of the goal line, facing out (ICF 2025 rules, Article 10.10.1).
 
 ### Number of Balls
-- A **Balls** menu in the Positions row sets how many balls are on the board: 1 (the default) to 4. It has a written label, and the new number is announced to screen readers (WCAG 2.2, 3.3.2 and 4.1.3).
+- A **Balls** menu in the Set up row sets how many balls are on the board: 1 (the default) to 4. It has a written label, and the new number is announced to screen readers (WCAG 2.2, 3.3.2 and 4.1.3).
 - A new ball is placed beside where the first ball starts, 1.5 m from the last one, so balls never start on top of each other. From there it is dragged like the first ball.
 - A lower number takes away the ball added last. Choosing the higher number again puts it back where it was. The first ball is never removed.
-- **Reset** goes back to one ball. Switching court keeps the balls. **Undo** in the Positions row is for the teams only.
+- **Reset** goes back to one ball. Switching court keeps the balls. **Undo** in the Set up row is for the teams only.
 - Works in animate mode, where it counts as moving the pieces: the frame still has to be added or updated. Off during playback.
+
+### Set Up Row
+- The row is called Set up because it holds everything for setting up the board: the starting positions and the number of balls (WCAG 2.2, 2.4.6 Headings and Labels).
+- The order is the same at every screen size, on screen and for the keyboard: White team, Red team, Undo, Balls (WCAG 2.2, 2.4.3 Focus Order). Undo is beside the team menus it undoes.
+- On an upright phone the two team menus are stacked as a pair and lined up, with Undo and Balls in a second column. Undo is only as wide as its words there, so the column fits.
 
 ### Lines / Annotations
 - Draw **temporary freehand lines** to show the direction of travel for players or the ball. Keep it simple: no straight-line, arrow-style or colour options.
@@ -133,7 +138,8 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 | Frame editing | Full editing (jump, insert, update, delete). One global frame duration |
 | Reset | Boats lined up at each end facing in, ball centre; confirm before reset |
 | Starting positions | One menu per team; moves that team only; Undo instead of a confirmation |
-| Number of balls | 1 to 4, all the same; a menu in the Positions row; each frame keeps its own balls; one-ball saves and links are unchanged |
+| Set up row | Named for what it holds (positions and balls); its button is last in the toolbar; same order at every size |
+| Number of balls | 1 to 4, all the same; a menu in the Set up row; each frame keeps its own balls; one-ball saves and links are unchanged |
 | Offline | Service worker caches all app files; installable to home screen |
 | Sharing | URL with the data in the #fragment; opens in a simple viewer that autoplays after 2 s (waits for Play with Reduce Motion on) |
 | Main device | Tablet to TV, touch-first; mouse/keyboard also supported |

@@ -10,8 +10,8 @@ const TEAMS = [
 // Distance between the places where balls are added.
 const BALL_GAP = 1.5;
 
-// Row under the toolbar with a menu of starting positions for each team, and
-// a menu for the number of balls on the board.
+// The Set up row under the toolbar: a menu of starting positions for each
+// team, Undo for those, and a menu for the number of balls on the board.
 //
 // A menu shows the position its team is in, and goes back to "Starting
 // position" once a boat is moved, so the same position can be chosen again.
@@ -31,14 +31,14 @@ export class PositionBar {
     this.bar = bar;
     this.app = app;
     this.history = []; // [{ name, before, after }], newest last
-    this.toggleBtn = button('Positions', () => this.toggle(), { 'aria-expanded': 'false', 'aria-controls': bar.id });
+    this.toggleBtn = button('Set up', () => this.toggle(), { 'aria-expanded': 'false', 'aria-controls': bar.id });
     this.menus = TEAMS.map(({ team, name }) => {
       const select = h('select', {}, [
         h('option', { value: '', text: 'Starting position' }),
         ...POSITIONS.map((p) => h('option', { value: p.id, text: p.label })),
       ]);
       select.addEventListener('change', () => this.choose(team, name, select.value));
-      bar.append(h('label', {}, [h('span', { text: name }), select]));
+      bar.append(h('label', { class: 'team' }, [h('span', { text: name }), select]));
       return { team, select };
     });
     this.removedBalls = []; // where balls taken away were, newest last
@@ -48,10 +48,11 @@ export class PositionBar {
       Array.from({ length: MAX_BALLS }, (_, i) => h('option', { value: i + 1, text: String(i + 1) })),
     );
     this.ballSelect.addEventListener('change', () => this.setBalls(Number(this.ballSelect.value)));
-    bar.append(h('label', {}, [h('span', { text: 'Balls' }), this.ballSelect]));
+    // Undo sits beside the team menus it undoes; Balls, which is separate
+    // from the positions, comes last.
     this.undoBtn = button('Undo', () => this.undo());
     this.status = h('div', { class: 'visually-hidden', role: 'status' });
-    bar.append(this.undoBtn, this.status);
+    bar.append(this.undoBtn, h('label', {}, [h('span', { text: 'Balls' }), this.ballSelect]), this.status);
   }
 
   toggle() {

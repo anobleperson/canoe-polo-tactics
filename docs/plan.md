@@ -100,4 +100,4 @@ js/animation.js   frames, playback, interpolation
 
 ## Phase 10 — More than one ball
 
-- [x] **28. More than one ball**: a Balls menu in the Positions row puts 1 to 4 balls on the board. Each frame keeps its own balls. Saves and share links with one ball are unchanged, and further balls are added after the first (`extraBalls` in the state, extra numbers at the end of a packed frame).
+- [x] **28. More than one ball**: the Positions row becomes the Set up row, with its button last in the toolbar, and gains a Balls menu that puts 1 to 4 balls on the board. On an upright phone the team menus are stacked as a pair. Each frame keeps its own balls. Saves and share links with one ball are unchanged, and further balls are added after the first (`extraBalls` in the state, extra numbers at the end of a packed frame).
