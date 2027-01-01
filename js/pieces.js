@@ -1,5 +1,5 @@
 import { el } from './svg.js';
-import { BOAT } from './state.js';
+import { BOAT, ballList, ballId, isBallId } from './state.js';
 
 const HL = BOAT.length / 2;
 const HW = BOAT.width / 2;
@@ -155,9 +155,9 @@ function boatElement(piece) {
   return node;
 }
 
-function ballElement() {
+function ballElement(id) {
   const r = 0.35;
-  return el('g', { class: 'piece ball', 'data-id': 'ball' }, [
+  return el('g', { class: 'piece ball', 'data-id': id }, [
     el('circle', { cx: 0, cy: 0, r: 0.65, class: 'hit' }),
     el('circle', { cx: 0, cy: 0, r, class: 'ball-body' }),
     el('path', { d: `M ${-r} -0.1 Q 0 0.25 ${r} -0.1`, class: 'ball-seam' }),
@@ -191,14 +191,17 @@ export class PieceLayer {
       seen.add(piece.id);
     }
 
-    let ball = this.nodes.get('ball');
-    if (!ball) {
-      ball = ballElement();
-      this.nodes.set('ball', ball);
-      this.group.appendChild(ball);
-    }
-    ball.setAttribute('transform', `translate(${state.ball.x} ${state.ball.y})`);
-    seen.add('ball');
+    ballList(state).forEach((b, i) => {
+      const id = ballId(i);
+      let ball = this.nodes.get(id);
+      if (!ball) {
+        ball = ballElement(id);
+        this.nodes.set(id, ball);
+        this.group.appendChild(ball);
+      }
+      ball.setAttribute('transform', `translate(${b.x} ${b.y})`);
+      seen.add(id);
+    });
 
     for (const [id, node] of this.nodes) {
       if (!seen.has(id)) {
@@ -208,12 +211,15 @@ export class PieceLayer {
     }
   }
 
-  // Draw a piece above the other boats (e.g. while dragging). The ball always
-  // stays on top so it can't get lost under a boat.
+  // Draw a piece above the other boats (e.g. while dragging). The balls always
+  // stay on top so they can't get lost under a boat; a ball being dragged goes
+  // above the other balls.
   raise(id) {
     const node = this.nodes.get(id);
     if (node) this.group.appendChild(node);
-    const ball = this.nodes.get('ball');
-    if (ball && id !== 'ball') this.group.appendChild(ball);
+    if (isBallId(id)) return;
+    for (const [ballKey, ball] of this.nodes) {
+      if (isBallId(ballKey)) this.group.appendChild(ball);
+    }
   }
 }

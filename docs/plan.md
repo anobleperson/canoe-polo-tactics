@@ -15,7 +15,7 @@ Requirements: [requirements.md](requirements.md)
 - **Rendering**: SVG. It scales cleanly to any screen or TV, and each piece is a DOM element that's easy to hit-test and transform.
 - **Input**: Pointer Events (one code path for mouse, pen and touch; each finger has a `pointerId`, which supports multi-touch).
 - **Coordinates**: everything is stored in pitch metres (35 × 23 m). The view maps metres to screen space, so full/half court is just a different view box with the same data.
-- **State**: one plain JS object (`{ court, pieces: [{id, team, number, x, y, angle}], ball: {x, y} }`). It serialises straight to JSON for saving, export and animation frames.
+- **State**: one plain JS object (`{ court, pieces: [{id, team, number, x, y, angle}], ball: {x, y} }`, plus `extraBalls: [{x, y}]` when there is more than one ball). It serialises straight to JSON for saving, export and animation frames.
 - **Local testing**: `python3 tools/serve.py` from the repo root (a no-cache static server; ES modules do not load over `file://`).
 
 ### Planned file layout
@@ -97,3 +97,7 @@ js/animation.js   frames, playback, interpolation
 ## Phase 9 — Phone layout
 
 - [x] **27. Buttons that fit on a phone**: Save / Load and the animation bar wrap instead of cutting off buttons and names, and the hint text in boxes meets WCAG 2.2 AA contrast.
+
+## Phase 10 — More than one ball
+
+- [x] **28. More than one ball**: a Balls menu in the Positions row puts 1 to 4 balls on the board. Each frame keeps its own balls. Saves and share links with one ball are unchanged, and further balls are added after the first (`extraBalls` in the state, extra numbers at the end of a packed frame).
