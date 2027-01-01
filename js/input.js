@@ -1,4 +1,5 @@
 import { toSvgPoint } from './svg.js';
+import { findBall, isBallId } from './state.js';
 
 const ROTATE_STEP = 15;
 const NUDGE = 0.25;
@@ -33,7 +34,7 @@ export function attachInput(svg, world, app) {
   };
 
   const findPiece = (state, id) =>
-    id === 'ball' ? state.ball : state.pieces.find((p) => p.id === id);
+    isBallId(id) ? findBall(state, id) : state.pieces.find((p) => p.id === id);
 
   const vecAngle = (a, b) => toDeg(Math.atan2(b.y - a.y, b.x - a.x));
 
@@ -41,8 +42,8 @@ export function attachInput(svg, world, app) {
   // the drag on the touched boat, or the only boat drag if the finger landed
   // on open water. Returns [pointerId, gesture] or null.
   function findTwistTarget(touchedId) {
-    if (touchedId === 'ball') return null;
-    const drags = [...gestures].filter(([, g]) => g.kind === 'drag' && g.id !== 'ball');
+    if (isBallId(touchedId)) return null;
+    const drags = [...gestures].filter(([, g]) => g.kind === 'drag' && !isBallId(g.id));
     const twisted = new Set([...gestures.values()].filter((g) => g.kind === 'twist').map((g) => g.anchorId));
     const free = drags.filter(([pid]) => !twisted.has(pid));
     if (touchedId) return free.find(([, g]) => g.id === touchedId) || null;
@@ -99,7 +100,7 @@ export function attachInput(svg, world, app) {
       const piece = findPiece(state, id);
       gestures.set(e.pointerId, { kind: 'drag', id, last: p, dx: piece.x - p.x, dy: piece.y - p.y });
       app.raise(id);
-      if (id !== 'ball') app.select(id);
+      if (!isBallId(id)) app.select(id);
     } else {
       app.select(null);
       return;
@@ -155,7 +156,7 @@ export function attachInput(svg, world, app) {
     (e) => {
       const node = e.target.closest('[data-id]');
       const id = node?.dataset.id;
-      if (!id || id === 'ball' || app.locked?.()) return;
+      if (!id || isBallId(id) || app.locked?.()) return;
       e.preventDefault();
       const piece = findPiece(app.state(), id);
       piece.angle = normAngle(piece.angle + Math.sign(e.deltaY) * (e.shiftKey ? 5 : ROTATE_STEP));

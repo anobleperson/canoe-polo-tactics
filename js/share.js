@@ -1,4 +1,4 @@
-import { startingState, normaliseState } from './state.js';
+import { startingState, normaliseState, MAX_BALLS } from './state.js';
 
 // Share links: a setup or animation packed into the URL after "#share=".
 // The part after # never leaves the browser, so this works on a static site
@@ -7,7 +7,11 @@ import { startingState, normaliseState } from './state.js';
 // Packed form (before compression):
 //   { v: 1, k: 's' | 'a', n: name, c: 'f' | 'h', d?: duration, p?: pause, f: [frame, ...] }
 // Each frame is a flat list of whole numbers in a fixed piece order:
-//   x, y (decimetres) and angle (degrees) for each boat, then ball x, y.
+//   x, y (decimetres) and angle (degrees) for each boat, then ball x, y,
+//   then x, y for each further ball (up to four balls in all).
+// A frame with one ball is the same 32 numbers as before there could be more,
+// and frames in one animation can have different numbers of balls. A copy of
+// the app from before then reads the first ball and ignores the rest.
 
 const PREFIX = '#share=';
 const ORDER = startingState().pieces.map((p) => p.id);
@@ -19,13 +23,18 @@ function packFrame(state) {
     out.push(Math.round(p.x * 10), Math.round(p.y * 10), Math.round(p.angle) % 360);
   }
   out.push(Math.round(state.ball.x * 10), Math.round(state.ball.y * 10));
+  for (const b of state.extraBalls || []) out.push(Math.round(b.x * 10), Math.round(b.y * 10));
   return out;
 }
 
 function unpackFrame(nums, court) {
   const pieces = ORDER.map((id, i) => ({ id, x: nums[i * 3] / 10, y: nums[i * 3 + 1] / 10, angle: nums[i * 3 + 2] }));
   const b = ORDER.length * 3;
-  return normaliseState({ court, pieces, ball: { x: nums[b] / 10, y: nums[b + 1] / 10 } });
+  const extraBalls = [];
+  for (let i = b + 2; i + 1 < nums.length && extraBalls.length < MAX_BALLS - 1; i += 2) {
+    extraBalls.push({ x: nums[i] / 10, y: nums[i + 1] / 10 });
+  }
+  return normaliseState({ court, pieces, ball: { x: nums[b] / 10, y: nums[b + 1] / 10 }, extraBalls });
 }
 
 // --- bytes <-> URL-safe base64, with deflate where the browser supports it ---

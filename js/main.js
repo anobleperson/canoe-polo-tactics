@@ -1,6 +1,6 @@
 import { drawPitch, applyView, viewRect, viewRotation } from './pitch.js';
 import { el } from './svg.js';
-import { startingState, sameState, cloneState, normaliseState } from './state.js';
+import { startingState, sameState, cloneState, normaliseState, ballList } from './state.js';
 import { PieceLayer, pieceDefs } from './pieces.js';
 import { attachInput } from './input.js';
 import { LineLayer } from './lines.js';
@@ -60,6 +60,7 @@ async function reset() {
   state = startingState(state.court);
   pieces.selectedId = null;
   lines.clear();
+  positionBar.forgetBalls();
   render();
 }
 
@@ -78,7 +79,7 @@ function setCourt(court) {
   if (court === state.court) return;
   if (!sameState(state, startingState(state.court))) {
     state.court = court;
-    for (const p of [...state.pieces, state.ball]) Object.assign(p, clamp(p.x, p.y));
+    for (const p of [...state.pieces, ...ballList(state)]) Object.assign(p, clamp(p.x, p.y));
   } else {
     state = startingState(court);
   }
@@ -89,6 +90,7 @@ function setCourt(court) {
 
 // Replace the board with a loaded state.
 function loadState(data) {
+  positionBar.forgetBalls();
   state = normaliseState(data);
   pieces.selectedId = null;
   lines.clear();
@@ -99,6 +101,7 @@ function loadState(data) {
 // Load a saved animation and enter animate mode with it.
 function loadAnimation(data) {
   const anim = Animation.fromJSON(data);
+  positionBar.forgetBalls();
   pieces.selectedId = null;
   lines.clear();
   animate.enter(anim);
@@ -225,6 +228,7 @@ const viewer = new Viewer(document.getElementById('viewbar'), {
 const positionBar = new PositionBar(document.getElementById('posbar'), {
   state: () => state,
   locked: () => animate.playing,
+  clamp,
   changed() {
     pieces.selectedId = null;
     render();
@@ -261,10 +265,10 @@ tools.append(
   modeToggle.el,
   button('Clear lines', () => lines.clear()),
   courtToggle.el,
-  positionBar.toggleBtn,
   resetBtn,
   animateBtn,
   button('Save / Load', openSaved),
+  positionBar.toggleBtn,
 );
 
 // Stop Safari page zoom and long-press menus on the board. While viewing, the
@@ -312,6 +316,25 @@ if ('serviceWorker' in navigator && (location.hostname !== 'localhost' || locati
   });
   navigator.storage?.persist?.();
 }
+
+// Short screens, such as a phone held sideways: the Set up and animate
+// controls go in a column beside the pitch (see css), so the pitch keeps the
+// full height. The animate bar is moved to sit before the pitch in the page,
+// so the keyboard and screen readers go down the column and then to the
+// pitch, as the eye does. Keep the query the same as the one in style.css.
+const shortScreen = matchMedia('(max-height: 500px) and (min-width: 600px)');
+function arrangeForScreen() {
+  const short = shortScreen.matches;
+  const stage = document.getElementById('stage');
+  const focused = document.activeElement;
+  if (short) stage.before(animate.bar);
+  else stage.after(animate.bar);
+  animate.arrange(short);
+  // Moving a control in the page drops the focus from it.
+  if (animate.bar.contains(focused) && document.activeElement !== focused) focused.focus();
+}
+shortScreen.addEventListener('change', arrangeForScreen);
+arrangeForScreen();
 
 setMode('move');
 

@@ -55,12 +55,19 @@ export class AnimateMode {
       this.update();
     });
 
-    this.bar.append(
-      button('Done', () => this.exit()),
-      h('div', { class: 'anim-transport' }, [this.prevBtn, this.playBtn, this.nextBtn, this.status]),
-      this.strip,
-      h('div', { class: 'anim-edit' }, [this.addBtn, this.updateBtn, this.deleteBtn, this.speed, this.holdSelect, this.clearBtn]),
-    );
+    this.doneBtn = button('Done', () => this.exit());
+    this.transport = h('div', { class: 'anim-transport' }, [this.prevBtn, this.playBtn, this.nextBtn, this.status]);
+    this.edit = h('div', { class: 'anim-edit' }, [this.addBtn, this.updateBtn, this.deleteBtn, this.speed, this.holdSelect, this.clearBtn]);
+    this.arrange(false);
+  }
+
+  // Put the bar's groups in order. On a short screen the bar is a column
+  // beside the pitch that can scroll, so what is used most comes first and
+  // Done comes last. The order is changed in the page itself, not only in how
+  // it looks, so the keyboard and screen readers follow what is on screen.
+  arrange(short) {
+    if (short) this.bar.append(this.transport, this.edit, this.strip, this.doneBtn);
+    else this.bar.append(this.doneBtn, this.transport, this.strip, this.edit);
   }
 
   get playing() {
