@@ -134,6 +134,39 @@ body {
   #posbar .btn { min-width: 0; white-space: normal; line-height: 1.1; text-align: left; }
 }
 
+/* Short screens, such as a phone held sideways. The title goes, and the
+   toolbar is a little tighter, so the toolbar fits on one line. The title is
+   hidden from sight only, so screen readers still have the page's heading. */
+@media (max-height: 500px) {
+  .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tools { margin-left: 0; gap: 4px; }
+  #toolbar .btn { padding: 0 8px; }
+}
+/* Short and wide: the Set up and animate controls go in one column beside the
+   pitch, not in rows above and below it, so the pitch keeps the full height.
+   Set up is on top; the animate controls are under it and scroll. main.js
+   puts the animate bar before the pitch in the page to match, and uses the
+   same query. */
+@media (max-height: 500px) and (min-width: 600px) {
+  body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  #toolbar, #viewbar { grid-column: 1 / -1; }
+  #viewbar { grid-row: 4; }
+  #posbar, #animbar { grid-column: 1; width: 287px; gap: 6px; padding: 6px 10px; }
+  #posbar { grid-row: 2; display: flex; justify-content: flex-start; }
+  #posbar .team { flex: 1 0 100%; }
+  #posbar .team span { min-width: 5.6em; }
+  #posbar .btn { min-width: 0; white-space: nowrap; line-height: inherit; }
+  #animbar { grid-row: 2 / span 2; align-content: flex-start; overflow-y: auto; }
+  #posbar:not([hidden]) + #animbar { grid-row: 3; border-top: 1px solid var(--btn); }
+  #animbar .frame-strip { flex: 1 1 100%; }
+  #stage { grid-column: 2; grid-row: 2 / span 2; }
+  body:not(.animating) #posbar[hidden] ~ #stage, body.viewing #stage { grid-column: 1 / -1; }
+}
+
 /* Pitch */
 .water { fill: #0f4c66; }
 .pitch-area { fill: #1677a0; }

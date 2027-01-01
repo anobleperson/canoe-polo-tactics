@@ -58,6 +58,13 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 - The order is the same at every screen size, on screen and for the keyboard: White team, Red team, Undo, Balls (WCAG 2.2, 2.4.3 Focus Order). Undo is beside the team menus it undoes.
 - On an upright phone the two team menus are stacked as a pair and lined up, with Undo and Balls in a second column. Undo is only as wide as its words there, so the column fits.
 
+### Short Screens
+- A short screen is one up to 500 pixels high, such as a phone held sideways. There the title is hidden from sight (screen readers still read it) and the toolbar's buttons sit closer together, so the toolbar fits on one line.
+- Where a short screen is also at least 600 pixels wide, the Set up and animate controls go in one column beside the pitch, not in rows above and below it, so the pitch keeps the full height. Set up is on top. The animate controls are under it, and the column scrolls when it is too long, so every control can be reached with Set up open or closed.
+- In that column the animate controls run in the order they are used most: step and Play, the frame status, Add and Update, Delete and the two timing menus, Clear, the frame chips, then Done. Animate in the toolbar also leaves animate mode, so Done at the end is not the only way out.
+- The order is changed in the page itself, not only in how it looks, so the keyboard and screen readers follow the same order as the screen: the toolbar, the column from top to bottom, then the pitch (WCAG 2.2, 2.4.3 Focus Order and 1.3.2 Meaningful Sequence). Turning the device puts the usual order back and keeps the focus where it was.
+- Every other screen keeps the usual layout and order.
+
 ### Lines / Annotations
 - Draw **temporary freehand lines** to show the direction of travel for players or the ball. Keep it simple: no straight-line, arrow-style or colour options.
 - Each line automatically ends in an arrowhead to show direction.
@@ -140,6 +147,7 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 | Starting positions | One menu per team; moves that team only; Undo instead of a confirmation |
 | Set up row | Named for what it holds (positions and balls); its button is last in the toolbar; same order at every size |
 | Number of balls | 1 to 4, all the same; a menu in the Set up row; each frame keeps its own balls; one-ball saves and links are unchanged |
+| Short screens | Up to 500 px high: no title, tighter toolbar; also 600 px wide or more: controls in one column beside the pitch, in the same order for screen, keyboard and screen reader |
 | Offline | Service worker caches all app files; installable to home screen |
 | Sharing | URL with the data in the #fragment; opens in a simple viewer that autoplays after 2 s (waits for Play with Reduce Motion on) |
 | Main device | Tablet to TV, touch-first; mouse/keyboard also supported |

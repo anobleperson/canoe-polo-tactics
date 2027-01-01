@@ -101,3 +101,7 @@ js/animation.js   frames, playback, interpolation
 ## Phase 10 — More than one ball
 
 - [x] **28. More than one ball**: the Positions row becomes the Set up row, with its button last in the toolbar, and gains a Balls menu that puts 1 to 4 balls on the board. On an upright phone the team menus are stacked as a pair. Each frame keeps its own balls. Saves and share links with one ball are unchanged, and further balls are added after the first (`extraBalls` in the state, extra numbers at the end of a packed frame).
+
+## Phase 11 — Short screens
+
+- [x] **29. Short screens**: on a screen up to 500 pixels high, such as a phone held sideways, the title is hidden and the toolbar is tighter so it fits on one line. Where that screen is also at least 600 pixels wide, the Set up and animate controls go in one column beside the pitch, so the pitch keeps the full height. The animate bar is moved in the page to match (`arrangeForScreen` in `js/main.js`, `arrange` in `js/animate-mode.js`).

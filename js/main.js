@@ -317,6 +317,25 @@ if ('serviceWorker' in navigator && (location.hostname !== 'localhost' || locati
   navigator.storage?.persist?.();
 }
 
+// Short screens, such as a phone held sideways: the Set up and animate
+// controls go in a column beside the pitch (see css), so the pitch keeps the
+// full height. The animate bar is moved to sit before the pitch in the page,
+// so the keyboard and screen readers go down the column and then to the
+// pitch, as the eye does. Keep the query the same as the one in style.css.
+const shortScreen = matchMedia('(max-height: 500px) and (min-width: 600px)');
+function arrangeForScreen() {
+  const short = shortScreen.matches;
+  const stage = document.getElementById('stage');
+  const focused = document.activeElement;
+  if (short) stage.before(animate.bar);
+  else stage.after(animate.bar);
+  animate.arrange(short);
+  // Moving a control in the page drops the focus from it.
+  if (animate.bar.contains(focused) && document.activeElement !== focused) focused.focus();
+}
+shortScreen.addEventListener('change', arrangeForScreen);
+arrangeForScreen();
+
 setMode('move');
 
 // Opened from a share link (on load, or when a link is opened while the app
