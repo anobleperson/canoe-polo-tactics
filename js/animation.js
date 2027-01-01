@@ -14,7 +14,16 @@ function lerpAngle(a, b, t) {
 
 // Board state between frames a and b, t in [0, 1]. Movement is at a steady
 // speed (no easing), so pieces flow through a frame without slowing down.
+//
+// The frames can have different numbers of balls. Between two frames the balls
+// shown are those of the earlier frame: one that is also in the later frame
+// moves to its place there, and one that is not stays where it is. A ball that
+// is new in the later frame appears when the animation reaches that frame.
 export function interpolate(a, b, t) {
+  const extraBalls = (a.extraBalls || []).map((p, i) => {
+    const q = b.extraBalls?.[i] || p;
+    return { x: lerp(p.x, q.x, t), y: lerp(p.y, q.y, t) };
+  });
   return {
     court: a.court,
     pieces: a.pieces.map((p) => {
@@ -22,6 +31,7 @@ export function interpolate(a, b, t) {
       return { ...p, x: lerp(p.x, q.x, t), y: lerp(p.y, q.y, t), angle: lerpAngle(p.angle, q.angle, t) };
     }),
     ball: { x: lerp(a.ball.x, b.ball.x, t), y: lerp(a.ball.y, b.ball.y, t) },
+    ...(extraBalls.length ? { extraBalls } : {}),
   };
 }
 

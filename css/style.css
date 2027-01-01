@@ -72,7 +72,7 @@ body {
 }
 .btn[aria-expanded="true"]::after { transform: translateY(-2px) rotate(45deg); }
 
-/* Row of starting positions, opened from the toolbar */
+/* Set up row (starting positions and number of balls), opened from the toolbar */
 #posbar {
   display: flex;
   flex-wrap: wrap;
@@ -114,6 +114,24 @@ body {
   .title { display: none; }
   .tools { margin-left: 0; }
   #posbar { justify-content: flex-start; }
+}
+
+/* Upright phones: the two team menus are stacked as a pair, lined up, with
+   Undo and Balls in a second column. The order is the same as on one line.
+   Undo is as narrow as its words there, and they wrap, so the second column
+   fits; the menus don't move when its words change. */
+@media (max-width: 690px) {
+  #posbar .team span { min-width: 5.6em; }
+}
+@media (min-width: 385px) and (max-width: 690px) {
+  #posbar {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    justify-content: start;
+    justify-items: start;
+  }
+  #posbar .btn { min-width: 0; white-space: normal; line-height: 1.1; text-align: left; }
 }
 
 /* Pitch */
